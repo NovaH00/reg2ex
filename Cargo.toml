@@ -1,0 +1,23 @@
+[package]
+name = "reg2ex"
+version = "0.1.0"
+description = "A TUI application to practice regex"
+authors = ["NovaH00 <trantay2006super@gmail.com>"]
+license = "MIT"
+edition = "2024"
+
+[dependencies]
+crossterm = "0.29.0"
+ratatui = "0.30.2"
+color-eyre = "0.6.5"
+tui-input = "0.15.4"
+regex = "1.13.1"
+anyhow = "1.0.104"
+rand = "0.10.2"
+
+# Read the optimization guideline for more details: https://ratatui.rs/recipes/apps/release-your-app/#optimizations
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
