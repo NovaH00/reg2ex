@@ -1,4 +1,3 @@
-use std::fmt;
 use rand::RngExt;
 use regex::Regex;
 use tui_input::Input;
@@ -8,97 +7,19 @@ use ratatui::{
     style::{Stylize, Style, Modifier, Color},
     text::Line,
     widgets::{Block, Paragraph, Borders, Cell, Row, Table},
-    layout::{Layout, Direction, Constraint, Rect},
+    layout::{Layout, Constraint, Rect},
     DefaultTerminal, Frame,
 };
+use reg2ex::task::{Task, Expectation, MatchMode, Difficulty, TestCase};
+
 
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
     let terminal = ratatui::init();
-    let tasks = vec![
-        Task {
-            description: "This is task #1".to_owned(),
-            test_cases: vec![
-                TestCase {
-                    test_string: "abc".to_owned(),
-                    expectation: Expectation::Match(MatchMode::All)
-                },
-                TestCase {
-                    test_string: "xyz".to_owned(),
-                    expectation: Expectation::Match(MatchMode::All)
-                }
-            ]
-        },
-        Task {
-            description: "This is task #2".to_owned(),
-            test_cases: vec![
-                TestCase {
-                    test_string: "ABC".to_owned(),
-                    expectation: Expectation::Match(MatchMode::All)
-                },
-                TestCase {
-                    test_string: "XYZ".to_owned(),
-                    expectation: Expectation::Match(MatchMode::All)
-                }
-            ]
-        }
-    ];
+    let tasks = reg2ex::task::get_prebuilt_tasks();
     let result = App::new(tasks).run(terminal);
     ratatui::restore();
     result
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum MatchMode {
-    Any,
-    All
-}
-
-impl fmt::Display for MatchMode {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            MatchMode::Any => write!(f, "MATCH (ANY)"),
-            MatchMode::All => write!(f, "MATCH (ALL)"),
-        }
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Expectation {
-    Match(MatchMode),
-    Skip,
-    Capture(Vec<String>)
-}
-
-
-impl fmt::Display for Expectation {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Expectation::Skip => write!(f, "SKIP"),
-            Expectation::Match(mode) => write!(f, "{mode}"),
-            Expectation::Capture(groups) => write!(f, "CAPTURE: {}", groups.join(", ")),
-        }
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct TestCase {
-    test_string: String,
-    expectation: Expectation
-}
-
-impl TestCase {
-    pub fn is_pass(&self, actual: &Expectation) -> bool {
-        match (&self.expectation, actual) {
-            (Expectation::Skip, Expectation::Skip) => true,
-            (Expectation::Match(MatchMode::All), Expectation::Match(MatchMode::All)) => true,
-            (Expectation::Match(MatchMode::Any), Expectation::Match(_)) => true,
-            (Expectation::Capture(expected_groups), Expectation::Capture(actual_groups)) => {
-                expected_groups == actual_groups
-            }
-            _ => false,
-        }
-    }
 }
 
 pub fn detect_actual_expectation(re: &Regex, text: &str) -> Expectation {
@@ -125,12 +46,6 @@ pub fn detect_actual_expectation(re: &Regex, text: &str) -> Expectation {
     } else {
         Expectation::Match(MatchMode::Any)
     }
-}
-
-#[derive(Debug, Clone)]
-pub struct Task {
-    description: String,
-    test_cases: Vec<TestCase>
 }
 
 /// The main application which holds the state and logic of the application.
@@ -172,14 +87,30 @@ impl App {
         &self,
         frame: &mut Frame,
         area: Rect,
+        difficulty: &Difficulty,
         description: impl Into<String>,
     ) {
+
+        let task_number_title = Line::from(format!("Task #{}", self.current_task_idx))
+                .left_aligned();
+
+        let difficulty_color = match difficulty {
+            Difficulty::Easy   => Color::Green,
+            Difficulty::Medium => Color::Yellow,
+            Difficulty::Hard   => Color::Red
+        };
+        let difficulty_title = Line::from(difficulty.to_string())
+            .fg(difficulty_color)
+            .right_aligned();
+
+        let block = Block::default()
+            .title_top(task_number_title)
+            .title_top(difficulty_title)
+            .borders(Borders::ALL)
+            .border_style(Style::default().fg(difficulty_color));
+
         let task_description = Paragraph::new(description.into())
-            .block(
-                Block::default()
-                    .title("Task")
-                    .borders(Borders::ALL)
-            )
+            .block(block)
             .style(Style::default());
 
         frame.render_widget(task_description, area);
@@ -298,6 +229,7 @@ impl App {
         self.draw_task_description(
             frame,
             vertical_chunks[0],
+            &current_task.difficulty,
             current_task.description.clone()
         );
 
