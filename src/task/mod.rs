@@ -31,7 +31,14 @@ impl fmt::Display for Expectation {
         match self {
             Expectation::Skip => write!(f, "SKIP"),
             Expectation::Match(mode) => write!(f, "{mode}"),
-            Expectation::Capture(groups) => write!(f, "CAPTURE: {}", groups.join(", ")),
+            Expectation::Capture(groups) => write!(
+                f,
+                "CAPTURE: {}",
+                groups.iter()
+                    .map(|group| format!("\"{}\"", group))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ),
         }
     }
 }

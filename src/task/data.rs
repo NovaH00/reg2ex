@@ -34,7 +34,7 @@ fn cap(values: &[&str]) -> Expectation {
 pub fn get_prebuilt_tasks() -> Vec<Task> {
     vec![
         // ============================= EASY =============================
-        task("Match the literal word \"cat\"", Difficulty::Easy, vec![
+        task("Match the literal string \"cat\"", Difficulty::Easy, vec![
             tc("cat", match_all()),
             tc("catalog", match_any()),
             tc("dog", skip()),
@@ -44,7 +44,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("Cat", skip()),
             tc("car", skip()),
         ]),
-        task("Match the literal word \"dog\"", Difficulty::Easy, vec![
+        task("Match the literal string \"dog\"", Difficulty::Easy, vec![
             tc("dog", match_all()),
             tc("doghouse", match_any()),
             tc("cat", skip()),
@@ -884,10 +884,10 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
         task("Match and capture a two-level path", Difficulty::Hard, vec![
             tc("docs/readme", cap(&["docs", "readme"])),
             tc("src/lib", cap(&["src", "lib"])),
-            tc("src/main.rs", skip()),
+            tc("a/b/c", skip()),
             tc("a/b", cap(&["a", "b"])),
             tc("dir/file", cap(&["dir", "file"])),
-            tc("docs/read me", skip()),
+            tc("readme", skip()),
             tc("/root", skip()),
             tc("root/", skip()),
         ]),
@@ -953,7 +953,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("Alice", skip()),
             tc("X <x@y.z>", cap(&["X", "x@y.z"])),
             tc("Name <>", skip()),
-            tc("Name <a>", cap(&["Name", "a"])),
+            tc("Name <a@b>", cap(&["Name", "a@b"])),
             tc("no", skip()),
             tc("name <a> extra", skip()),
         ]),
@@ -982,13 +982,16 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
         task("Match and capture a month and day", Difficulty::Hard, vec![
             tc("January 15", cap(&["January", "15"])),
             tc("February 8", cap(&["February", "8"])),
-            tc("March 1", skip()),
+            tc("March 1", cap(&["March", "1"])),
             tc("January 1", cap(&["January", "1"])),
             tc("February 29", cap(&["February", "29"])),
-            tc("December 25", skip()),
+            tc("December 25", cap(&["December", "25"])),
+            tc("November 3", cap(&["November", "3"])),
             tc("January", skip()),
             tc("january 1", skip()),
-            tc("February 3", cap(&["February", "3"])),
+            tc("Jan 1", skip()),
+            tc("March 32", skip()),
+            tc("March 0", skip()),
         ]),
         task("Match and capture protocol, host, and path of a URL", Difficulty::Hard, vec![
             tc("https://x.com/foo", cap(&["https", "x.com", "/foo"])),

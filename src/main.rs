@@ -10,14 +10,22 @@ use ratatui::{
     layout::{Layout, Constraint, Rect},
     DefaultTerminal, Frame,
 };
+use clap::Parser;
 use reg2ex::task::{Task, Expectation, MatchMode, Difficulty, TestCase};
 
+#[derive(Parser, Debug)]
+struct Args {
+    /// Task index to start with
+    task_index: Option<usize>,
+}
 
 fn main() -> color_eyre::Result<()> {
+    let args = Args::parse();
+
     color_eyre::install()?;
     let terminal = ratatui::init();
     let tasks = reg2ex::task::get_prebuilt_tasks();
-    let result = App::new(tasks).run(terminal);
+    let result = App::new(tasks, args.task_index).run(terminal);
     ratatui::restore();
     result
 }
@@ -60,9 +68,14 @@ pub struct App {
 
 impl App {
     /// Construct a new instance of [`App`].
-    pub fn new(tasks: Vec<Task>) -> Self {
-        let mut rng = rand::rng();
-        let current_task_idx = rng.random_range(0..tasks.len());
+    pub fn new(tasks: Vec<Task>, start_task_idx: Option<usize>) -> Self {
+        let current_task_idx = match start_task_idx {
+            Some(task_idx) => task_idx,
+            None => {
+                let mut rng = rand::rng();
+                rng.random_range(0..tasks.len())
+            }
+        };
 
         Self {
             running: true,
@@ -99,6 +112,7 @@ impl App {
             Difficulty::Medium => Color::Yellow,
             Difficulty::Hard   => Color::Red
         };
+
         let difficulty_title = Line::from(difficulty.to_string())
             .fg(difficulty_color)
             .right_aligned();
@@ -193,9 +207,9 @@ impl App {
         let table = Table::new(
             rows,
             [
-                Constraint::Percentage(40),
-                Constraint::Length(30),
-                Constraint::Min(30),
+                Constraint::Ratio(1, 3),
+                Constraint::Ratio(1, 3),
+                Constraint::Ratio(1, 3)
             ],
         )
         .header(header)

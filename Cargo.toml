@@ -14,6 +14,7 @@ tui-input = "0.15.4"
 regex = "1.13.1"
 anyhow = "1.0.104"
 rand = "0.10.2"
+clap = { version = "4.6.6", features = ["derive"] }
 
 # Read the optimization guideline for more details: https://ratatui.rs/recipes/apps/release-your-app/#optimizations
 [profile.release]
