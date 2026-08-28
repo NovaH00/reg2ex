@@ -1,4 +1,5 @@
 mod data;
+use rand::seq::SliceRandom;
 
 pub use data::get_prebuilt_tasks;
 use std::fmt;
@@ -28,10 +29,11 @@ pub enum Expectation {
 
 impl fmt::Display for Expectation {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        use Expectation::*;
         match self {
-            Expectation::Skip => write!(f, "SKIP"),
-            Expectation::Match(mode) => write!(f, "{mode}"),
-            Expectation::Capture(groups) => write!(
+            Skip            => write!(f, "SKIP"),
+            Match(mode)     => write!(f, "{mode}"),
+            Capture(groups) => write!(
                 f,
                 "CAPTURE: {}",
                 groups.iter()
@@ -51,11 +53,12 @@ pub struct TestCase {
 
 impl TestCase {
     pub fn is_pass(&self, actual: &Expectation) -> bool {
+        use Expectation::*;
         match (&self.expectation, actual) {
-            (Expectation::Skip, Expectation::Skip) => true,
-            (Expectation::Match(MatchMode::All), Expectation::Match(MatchMode::All)) => true,
-            (Expectation::Match(MatchMode::Any), Expectation::Match(_)) => true,
-            (Expectation::Capture(expected_groups), Expectation::Capture(actual_groups)) => {
+            (Skip                    , Skip)                   => true,
+            (Match(MatchMode::All)   , Match(MatchMode::All))  => true,
+            (Match(MatchMode::Any)   , Match(_))               => true,
+            (Capture(expected_groups), Capture(actual_groups)) => {
                 expected_groups == actual_groups
             }
             _ => false,
@@ -74,16 +77,53 @@ pub enum Difficulty {
 impl fmt::Display for Difficulty {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Difficulty::Easy => write!(f, "Easy"),
+            Difficulty::Easy   => write!(f, "Easy"),
             Difficulty::Medium => write!(f, "Medium"),
-            Difficulty::Hard => write!(f, "Hard"),
+            Difficulty::Hard   => write!(f, "Hard"),
         }
     }
 }
 
 #[derive(Debug, Clone)]
 pub struct Task {
+    // Practially we don't really need task id but
+    // it makes grepping/finding a given task in a task list
+    // easier since a task definition can span multiple lines
+    // See `src/task/data.rs:get_prebuilt_tasks()`
+    pub id: usize,
     pub description: String,
     pub test_cases: Vec<TestCase>,
     pub difficulty: Difficulty
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct TaskManager {
+    tasks: Vec<Task>,
+    current_task_idx: usize
+}
+
+impl TaskManager {
+    pub fn new(mut tasks: Vec<Task>, shuffle_task: bool) -> Self {
+        if shuffle_task {
+            let mut rng = rand::rng();
+            tasks.shuffle(&mut rng);
+        }
+
+        Self {
+            tasks,
+            current_task_idx: 0
+        }
+    }
+
+    pub fn next_task(&mut self) -> &Task {
+        // Modulo to prevent the index goes out of bound
+        self.current_task_idx = (self.current_task_idx + 1) % self.tasks.len();
+        &self.tasks[self.current_task_idx]
+    }
+
+    pub fn get_task(&self, task_id: usize) -> Option<&Task> {
+        self.tasks
+            .iter()
+            .find(|e| e.id == task_id)
+    }
 }

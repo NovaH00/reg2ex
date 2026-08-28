@@ -1,6 +1,6 @@
 [package]
 name = "reg2ex"
-version = "0.1.0"
+version = "0.2.0"
 description = "A TUI application to practice regex"
 authors = ["NovaH00 <trantay2006super@gmail.com>"]
 license = "MIT"

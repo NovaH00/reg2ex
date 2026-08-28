@@ -1,7 +1,8 @@
 use super::{Task, TestCase, Difficulty, MatchMode, Expectation};
 
-fn task(description: &str, difficulty: Difficulty, test_cases: Vec<TestCase>) -> Task {
+fn task(id: usize, description: &str, difficulty: Difficulty, test_cases: Vec<TestCase>) -> Task {
     Task {
+        id,
         description: description.to_owned(),
         difficulty,
         test_cases,
@@ -34,7 +35,7 @@ fn cap(values: &[&str]) -> Expectation {
 pub fn get_prebuilt_tasks() -> Vec<Task> {
     vec![
         // ============================= EASY =============================
-        task("Match the literal string \"cat\"", Difficulty::Easy, vec![
+        task(0, "Match the literal string \"cat\"", Difficulty::Easy, vec![
             tc("cat", match_all()),
             tc("catalog", match_any()),
             tc("dog", skip()),
@@ -44,7 +45,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("Cat", skip()),
             tc("car", skip()),
         ]),
-        task("Match the literal string \"dog\"", Difficulty::Easy, vec![
+        task(1, "Match the literal string \"dog\"", Difficulty::Easy, vec![
             tc("dog", match_all()),
             tc("doghouse", match_any()),
             tc("cat", skip()),
@@ -54,7 +55,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("dogmatic", match_any()),
             tc("doll", skip()),
         ]),
-        task("Match strings that start with \"abc\"", Difficulty::Easy, vec![
+        task(2, "Match strings that start with \"abc\"", Difficulty::Easy, vec![
             tc("abc", match_all()),
             tc("abcdef", match_any()),
             tc("zabc", skip()),
@@ -64,7 +65,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("ABC", skip()),
             tc("ab", skip()),
         ]),
-        task("Match strings that end with \"xyz\"", Difficulty::Easy, vec![
+        task(3, "Match strings that end with \"xyz\"", Difficulty::Easy, vec![
             tc("xyz", match_all()),
             tc("wxyz", match_any()),
             tc("xyzw", skip()),
@@ -74,7 +75,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("XYZ", skip()),
             tc("xy", skip()),
         ]),
-        task("Match the whole word \"the\"", Difficulty::Easy, vec![
+        task(4, "Match the whole word \"the\"", Difficulty::Easy, vec![
             tc("the", match_all()),
             tc("the cat", match_any()),
             tc("them", skip()),
@@ -84,7 +85,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("other", skip()),
             tc("THE", skip()),
         ]),
-        task("Match strings containing a letter from 'a' to 'f'", Difficulty::Easy, vec![
+        task(5, "Match strings containing a letter from 'a' to 'f'", Difficulty::Easy, vec![
             tc("face", match_any()),
             tc("hello", match_any()),
             tc("123", skip()),
@@ -94,7 +95,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("FACE", skip()),
             tc("111", skip()),
         ]),
-        task("Match strings containing a digit", Difficulty::Easy, vec![
+        task(6, "Match strings containing a digit", Difficulty::Easy, vec![
             tc("123", match_any()),
             tc("abc123", match_any()),
             tc("hello", skip()),
@@ -104,7 +105,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("no digits here", skip()),
             tc("π", skip()),
         ]),
-        task("Match strings containing an uppercase letter", Difficulty::Easy, vec![
+        task(7, "Match strings containing an uppercase letter", Difficulty::Easy, vec![
             tc("ABC", match_any()),
             tc("Hello", match_any()),
             tc("hello", skip()),
@@ -114,7 +115,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("lowercase", skip()),
             tc("123", skip()),
         ]),
-        task("Match strings containing whitespace", Difficulty::Easy, vec![
+        task(8, "Match strings containing whitespace", Difficulty::Easy, vec![
             tc("a b", match_any()),
             tc("hello world", match_any()),
             tc("hello", skip()),
@@ -124,7 +125,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("nospace", skip()),
             tc("a b c", match_any()),
         ]),
-        task("Match strings starting with a vowel", Difficulty::Easy, vec![
+        task(9, "Match strings starting with a vowel", Difficulty::Easy, vec![
             tc("apple", match_any()),
             tc("orange", match_any()),
             tc("banana", skip()),
@@ -134,7 +135,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("giraffe", skip()),
             tc("Apple", skip()),
         ]),
-        task("Match strings ending with the letter 's'", Difficulty::Easy, vec![
+        task(10, "Match strings ending with the letter 's'", Difficulty::Easy, vec![
             tc("cats", match_any()),
             tc("the cats", match_any()),
             tc("cat", skip()),
@@ -144,7 +145,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("song", skip()),
             tc("kiss", match_any()),
         ]),
-        task("Match exactly three lowercase letters", Difficulty::Easy, vec![
+        task(11, "Match exactly three lowercase letters", Difficulty::Easy, vec![
             tc("cat", match_all()),
             tc("dog", match_all()),
             tc("four", skip()),
@@ -154,7 +155,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("abcd", skip()),
             tc("ab c", skip()),
         ]),
-        task("Match exactly three digits", Difficulty::Easy, vec![
+        task(12, "Match exactly three digits", Difficulty::Easy, vec![
             tc("123", match_all()),
             tc("42", skip()),
             tc("1234", skip()),
@@ -164,7 +165,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("12345", skip()),
             tc("12a", skip()),
         ]),
-        task("Match exactly \"yes\" or \"no\"", Difficulty::Easy, vec![
+        task(13, "Match exactly \"yes\" or \"no\"", Difficulty::Easy, vec![
             tc("yes", match_all()),
             tc("no", match_all()),
             tc("maybe", skip()),
@@ -174,7 +175,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("yesno", skip()),
             tc("y", skip()),
         ]),
-        task("Match a primary color name (red, green, blue)", Difficulty::Easy, vec![
+        task(14, "Match a primary color name (red, green, blue)", Difficulty::Easy, vec![
             tc("red", match_all()),
             tc("blue", match_all()),
             tc("yellow", skip()),
@@ -185,7 +186,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("b lue", skip()),
             tc("blueish", skip()),
         ]),
-        task("Match \"dog\" or \"dogs\"", Difficulty::Easy, vec![
+        task(15, "Match \"dog\" or \"dogs\"", Difficulty::Easy, vec![
             tc("dog", match_all()),
             tc("dogs", match_all()),
             tc("dogss", skip()),
@@ -195,7 +196,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("do", skip()),
             tc("dog!", skip()),
         ]),
-        task("Match strings containing an 'a' followed later by a 'b'", Difficulty::Easy, vec![
+        task(16, "Match strings containing an 'a' followed later by a 'b'", Difficulty::Easy, vec![
             tc("ab", match_all()),
             tc("aXb", match_all()),
             tc("cba", skip()),
@@ -205,7 +206,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("ba", skip()),
             tc("cat", skip()),
         ]),
-        task("Match strings made only of lowercase letters", Difficulty::Easy, vec![
+        task(17, "Match strings made only of lowercase letters", Difficulty::Easy, vec![
             tc("hello", match_all()),
             tc("Hello", skip()),
             tc("abc123", skip()),
@@ -215,7 +216,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a b", skip()),
             tc("hello!", skip()),
         ]),
-        task("Match strings made only of digits", Difficulty::Easy, vec![
+        task(18, "Match strings made only of digits", Difficulty::Easy, vec![
             tc("12345", match_all()),
             tc("12a", skip()),
             tc("abc", skip()),
@@ -225,7 +226,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("-5", skip()),
             tc("1 2", skip()),
         ]),
-        task("Match a '+' followed by digits", Difficulty::Easy, vec![
+        task(19, "Match a '+' followed by digits", Difficulty::Easy, vec![
             tc("+123", match_all()),
             tc("123", skip()),
             tc("+12a", skip()),
@@ -236,7 +237,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("+ 1", skip()),
             tc("1+", skip()),
         ]),
-        task("Match strings containing two letter 'o's", Difficulty::Easy, vec![
+        task(20, "Match strings containing two letter 'o's", Difficulty::Easy, vec![
             tc("look", match_any()),
             tc("book", match_any()),
             tc("dog", skip()),
@@ -246,7 +247,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("owl", skip()),
             tc("xoxox", match_any()),
         ]),
-        task("Match a standalone number", Difficulty::Easy, vec![
+        task(21, "Match a standalone number", Difficulty::Easy, vec![
             tc("42", match_all()),
             tc("the 42 cats", match_any()),
             tc("abc", skip()),
@@ -256,7 +257,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("abc1", skip()),
             tc("1.5", match_any()),
         ]),
-        task("Match a two-digit number with an optional leading zero", Difficulty::Easy, vec![
+        task(22, "Match a two-digit number with an optional leading zero", Difficulty::Easy, vec![
             tc("07", match_all()),
             tc("42", match_all()),
             tc("7", skip()),
@@ -267,7 +268,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("1234", skip()),
             tc("12a", skip()),
         ]),
-        task("Match a three-letter weekday abbreviation", Difficulty::Easy, vec![
+        task(23, "Match a three-letter weekday abbreviation", Difficulty::Easy, vec![
             tc("mon", match_all()),
             tc("sat", match_all()),
             tc("months", skip()),
@@ -279,7 +280,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("sun", match_all()),
             tc("Mon", skip()),
         ]),
-        task("Match words joined by a hyphen", Difficulty::Easy, vec![
+        task(24, "Match words joined by a hyphen", Difficulty::Easy, vec![
             tc("well-known", match_all()),
             tc("state-of-the-art", match_any()),
             tc("hello", skip()),
@@ -290,7 +291,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("word-", skip()),
             tc("word", skip()),
         ]),
-        task("Match strings containing \"ing\"", Difficulty::Easy, vec![
+        task(25, "Match strings containing \"ing\"", Difficulty::Easy, vec![
             tc("sing", match_any()),
             tc("running", match_any()),
             tc("dog", skip()),
@@ -300,7 +301,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("ingot", match_any()),
             tc("singing", match_any()),
         ]),
-        task("Match strings containing a period", Difficulty::Easy, vec![
+        task(26, "Match strings containing a period", Difficulty::Easy, vec![
             tc("file.txt", match_any()),
             tc("a.b", match_any()),
             tc("txt", skip()),
@@ -310,7 +311,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("no dot", skip()),
             tc("a.b.c", match_any()),
         ]),
-        task("Match strings ending with \".txt\"", Difficulty::Easy, vec![
+        task(27, "Match strings ending with \".txt\"", Difficulty::Easy, vec![
             tc("file.txt", match_any()),
             tc("notes.txt", match_any()),
             tc("file.md", skip()),
@@ -320,7 +321,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a.txt.bak", skip()),
             tc("TXT", skip()),
         ]),
-        task("Match strings starting with \"img\"", Difficulty::Easy, vec![
+        task(28, "Match strings starting with \"img\"", Difficulty::Easy, vec![
             tc("img", match_all()),
             tc("img123", match_any()),
             tc("png", skip()),
@@ -330,7 +331,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("mimg", skip()),
             tc("x", skip()),
         ]),
-        task("Match exactly four lowercase letters", Difficulty::Easy, vec![
+        task(29, "Match exactly four lowercase letters", Difficulty::Easy, vec![
             tc("code", match_all()),
             tc("rust", match_all()),
             tc("go", skip()),
@@ -341,7 +342,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("abcde", skip()),
             tc("a1cd", skip()),
         ]),
-        task("Match a single hexadecimal digit", Difficulty::Easy, vec![
+        task(30, "Match a single hexadecimal digit", Difficulty::Easy, vec![
             tc("a", match_all()),
             tc("f", match_all()),
             tc("9", match_all()),
@@ -353,7 +354,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("A", skip()),
             tc("x", skip()),
         ]),
-        task("Match strings containing an exclamation mark", Difficulty::Easy, vec![
+        task(31, "Match strings containing an exclamation mark", Difficulty::Easy, vec![
             tc("!", match_all()),
             tc("yay!", match_any()),
             tc("wow", skip()),
@@ -363,7 +364,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("no", skip()),
             tc("a!b", match_any()),
         ]),
-        task("Match strings ending with a question mark", Difficulty::Easy, vec![
+        task(32, "Match strings ending with a question mark", Difficulty::Easy, vec![
             tc("?", match_all()),
             tc("why?", match_any()),
             tc("yes", skip()),
@@ -373,7 +374,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("really?", match_any()),
             tc("huh", skip()),
         ]),
-        task("Match strings made only of letters and digits", Difficulty::Easy, vec![
+        task(33, "Match strings made only of letters and digits", Difficulty::Easy, vec![
             tc("abc123", match_all()),
             tc("ABC", match_all()),
             tc("abc_123", skip()),
@@ -384,7 +385,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a_b", skip()),
             tc("a!", skip()),
         ]),
-        task("Match a single digit", Difficulty::Easy, vec![
+        task(34, "Match a single digit", Difficulty::Easy, vec![
             tc("5", match_all()),
             tc("55", skip()),
             tc("a", skip()),
@@ -394,7 +395,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("", skip()),
             tc("d", skip()),
         ]),
-        task("Match strings containing a vowel", Difficulty::Easy, vec![
+        task(35, "Match strings containing a vowel", Difficulty::Easy, vec![
             tc("hello", match_any()),
             tc("rhythm", skip()),
             tc("sky", skip()),
@@ -404,7 +405,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("I", skip()),
             tc("tst", skip()),
         ]),
-        task("Match strings with no vowels", Difficulty::Easy, vec![
+        task(36, "Match strings with no vowels", Difficulty::Easy, vec![
             tc("sky", match_all()),
             tc("rhythm", match_all()),
             tc("hello", skip()),
@@ -413,7 +414,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("banana", skip()),
             tc("aei", skip()),
         ]),
-        task("Match strings ending with a digit", Difficulty::Easy, vec![
+        task(37, "Match strings ending with a digit", Difficulty::Easy, vec![
             tc("id42", match_any()),
             tc("row 7", match_any()),
             tc("row x", skip()),
@@ -423,7 +424,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("none", skip()),
             tc("42", match_any()),
         ]),
-        task("Match strings starting with a digit", Difficulty::Easy, vec![
+        task(38, "Match strings starting with a digit", Difficulty::Easy, vec![
             tc("7up", match_any()),
             tc("42", match_any()),
             tc("up7", skip()),
@@ -433,7 +434,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a1", skip()),
             tc("12", match_any()),
         ]),
-        task("Match strings containing \"cat\" or \"dog\"", Difficulty::Easy, vec![
+        task(39, "Match strings containing \"cat\" or \"dog\"", Difficulty::Easy, vec![
             tc("cat", match_all()),
             tc("the dog ran", match_any()),
             tc("bird", skip()),
@@ -444,7 +445,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("dogcat", match_any()),
         ]),
         // ============================ MEDIUM ============================
-        task("Match and capture the local part of an email address", Difficulty::Medium, vec![
+        task(40, "Match and capture the local part of an email address", Difficulty::Medium, vec![
             tc("john@example.com", cap(&["john"])),
             tc("jane@foo.org", cap(&["jane"])),
             tc("nomatch", skip()),
@@ -454,7 +455,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("jo@example", cap(&["jo"])),
             tc("!me@x.com", skip()),
         ]),
-        task("Match and capture the domain of an email address", Difficulty::Medium, vec![
+        task(41, "Match and capture the domain of an email address", Difficulty::Medium, vec![
             tc("user@example.com", cap(&["example.com"])),
             tc("a@sub.example.com", cap(&["sub.example.com"])),
             tc("plain", skip()),
@@ -463,7 +464,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("u@domain.com", cap(&["domain.com"])),
             tc("nosigndomain", skip()),
         ]),
-        task("Match and capture the name after \"Name:\"", Difficulty::Medium, vec![
+        task(42, "Match and capture the name after \"Name:\"", Difficulty::Medium, vec![
             tc("Name: Alice", cap(&["Alice"])),
             tc("Name: Bob", cap(&["Bob"])),
             tc("Alice", skip()),
@@ -473,7 +474,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("Hello Name: Bob", skip()),
             tc("Name: ", skip()),
         ]),
-        task("Match and capture \"key=value\" pairs", Difficulty::Medium, vec![
+        task(43, "Match and capture \"key=value\" pairs", Difficulty::Medium, vec![
             tc("a=1", cap(&["a", "1"])),
             tc("name=john", cap(&["name", "john"])),
             tc("a-b=1", skip()),
@@ -484,7 +485,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a=", skip()),
             tc("A=b", cap(&["A", "b"])),
         ]),
-        task("Match and capture the year from a date string", Difficulty::Medium, vec![
+        task(44, "Match and capture the year from a date string", Difficulty::Medium, vec![
             tc("2024-01-01", cap(&["2024"])),
             tc("1999-12-31", cap(&["1999"])),
             tc("01-01-2024", skip()),
@@ -493,7 +494,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("12345-6789", skip()),
             tc("24-01-01", skip()),
         ]),
-        task("Match and capture the month and day from a date string", Difficulty::Medium, vec![
+        task(45, "Match and capture the month and day from a date string", Difficulty::Medium, vec![
             tc("2024-03-15", cap(&["03-15"])),
             tc("2024-12-25", cap(&["12-25"])),
             tc("2024", skip()),
@@ -503,7 +504,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("2024-123-45", skip()),
             tc("123-04-05", skip()),
         ]),
-        task("Match and capture the number after \"Count:\"", Difficulty::Medium, vec![
+        task(46, "Match and capture the number after \"Count:\"", Difficulty::Medium, vec![
             tc("Count: 42", cap(&["42"])),
             tc("Count: 7", cap(&["7"])),
             tc("Count: x", skip()),
@@ -513,7 +514,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("count: 5", skip()),
             tc("Count: 5 ", skip()),
         ]),
-        task("Match and capture a money amount", Difficulty::Medium, vec![
+        task(47, "Match and capture a money amount", Difficulty::Medium, vec![
             tc("$12.50", cap(&["12.50"])),
             tc("price $9.99", cap(&["9.99"])),
             tc("$5", skip()),
@@ -524,7 +525,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("10.50$", skip()),
             tc("€5.00", skip()),
         ]),
-        task("Match and capture the first word after \"The\"", Difficulty::Medium, vec![
+        task(48, "Match and capture the first word after \"The\"", Difficulty::Medium, vec![
             tc("The cat sat", cap(&["cat"])),
             tc("The dog ran", cap(&["dog"])),
             tc("A cat", skip()),
@@ -534,7 +535,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("The", skip()),
             tc("Then what", skip()),
         ]),
-        task("Match and capture text inside parentheses", Difficulty::Medium, vec![
+        task(49, "Match and capture text inside parentheses", Difficulty::Medium, vec![
             tc("(hello)", cap(&["hello"])),
             tc("say (hi)", cap(&["hi"])),
             tc("no parens", skip()),
@@ -545,7 +546,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("(1)", cap(&["1"])),
             tc("((x))", cap(&["x"])),
         ]),
-        task("Match and capture a first and last name", Difficulty::Medium, vec![
+        task(50, "Match and capture a first and last name", Difficulty::Medium, vec![
             tc("Alice Smith", cap(&["Alice", "Smith"])),
             tc("Bob Jones", cap(&["Bob", "Jones"])),
             tc("Alice", skip()),
@@ -555,7 +556,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("Al Smith Jones", skip()),
             tc("  ", skip()),
         ]),
-        task("Match and capture a file extension", Difficulty::Medium, vec![
+        task(51, "Match and capture a file extension", Difficulty::Medium, vec![
             tc("photo.jpg", cap(&["jpg"])),
             tc("archive.tar.gz", cap(&["gz"])),
             tc("README", skip()),
@@ -565,7 +566,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("txt", skip()),
             tc("notes.txt ", skip()),
         ]),
-        task("Match and capture a phone area code", Difficulty::Medium, vec![
+        task(52, "Match and capture a phone area code", Difficulty::Medium, vec![
             tc("(555) 123-4567", cap(&["555"])),
             tc("(212) 867-5309", cap(&["212"])),
             tc("555-1234", skip()),
@@ -575,7 +576,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("call (555) 123", skip()),
             tc("(555)123-4567", cap(&["555"])),
         ]),
-        task("Match and capture a number with its unit", Difficulty::Medium, vec![
+        task(53, "Match and capture a number with its unit", Difficulty::Medium, vec![
             tc("5 km", cap(&["5", "km"])),
             tc("10kg", cap(&["10", "kg"])),
             tc("km", skip()),
@@ -585,7 +586,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("km 5", skip()),
             tc("100 cm", cap(&["100", "cm"])),
         ]),
-        task("Match and capture the parts of a semantic version", Difficulty::Medium, vec![
+        task(54, "Match and capture the parts of a semantic version", Difficulty::Medium, vec![
             tc("v1.2.3", cap(&["1", "2", "3"])),
             tc("v0.9.0", cap(&["0", "9", "0"])),
             tc("1.2.3", skip()),
@@ -595,7 +596,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("V1.2.3", skip()),
             tc("v1.2.a", skip()),
         ]),
-        task("Match and capture hours and minutes", Difficulty::Medium, vec![
+        task(55, "Match and capture hours and minutes", Difficulty::Medium, vec![
             tc("12:30", cap(&["12", "30"])),
             tc("08:05", cap(&["08", "05"])),
             tc("12:3", skip()),
@@ -605,7 +606,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("12:300", skip()),
             tc("1:30", skip()),
         ]),
-        task("Match and capture a URL protocol", Difficulty::Medium, vec![
+        task(56, "Match and capture a URL protocol", Difficulty::Medium, vec![
             tc("https://x.com", cap(&["https"])),
             tc("ftp://files", cap(&["ftp"])),
             tc("x.com", skip()),
@@ -615,7 +616,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("://", skip()),
             tc("ssh://host", cap(&["ssh"])),
         ]),
-        task("Match and capture username and domain (no dots)", Difficulty::Medium, vec![
+        task(57, "Match and capture username and domain (no dots)", Difficulty::Medium, vec![
             tc("alice@mail", cap(&["alice", "mail"])),
             tc("bob@inbox", cap(&["bob", "inbox"])),
             tc("alice@mail.com", skip()),
@@ -625,7 +626,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("u@x.y", skip()),
             tc("@x", skip()),
         ]),
-        task("Match and capture the first number in a string", Difficulty::Medium, vec![
+        task(58, "Match and capture the first number in a string", Difficulty::Medium, vec![
             tc("I have 5 apples", cap(&["5"])),
             tc("Page 42 of 50", cap(&["42"])),
             tc("no numbers", skip()),
@@ -635,7 +636,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("one two three", skip()),
             tc("42!", cap(&["42"])),
         ]),
-        task("Match and capture the value after an equals sign", Difficulty::Medium, vec![
+        task(59, "Match and capture the value after an equals sign", Difficulty::Medium, vec![
             tc("a = 5", cap(&["5"])),
             tc("key=value", cap(&["value"])),
             tc("none", skip()),
@@ -644,7 +645,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("no equals", skip()),
             tc("= ", skip()),
         ]),
-        task("Match and capture a hashtag", Difficulty::Medium, vec![
+        task(60, "Match and capture a hashtag", Difficulty::Medium, vec![
             tc("#coding", cap(&["coding"])),
             tc("love #rust", cap(&["rust"])),
             tc("no tag", skip()),
@@ -654,7 +655,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("#", skip()),
             tc("##", skip()),
         ]),
-        task("Match and capture an @username", Difficulty::Medium, vec![
+        task(61, "Match and capture an @username", Difficulty::Medium, vec![
             tc("@nova", cap(&["nova"])),
             tc("hi @bob123", cap(&["bob123"])),
             tc("@@", skip()),
@@ -664,7 +665,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("@user!", cap(&["user"])),
             tc("@", skip()),
         ]),
-        task("Match and capture comma-separated coordinates", Difficulty::Medium, vec![
+        task(62, "Match and capture comma-separated coordinates", Difficulty::Medium, vec![
             tc("3,4", cap(&["3", "4"])),
             tc("10,20", cap(&["10", "20"])),
             tc("3;4", skip()),
@@ -675,7 +676,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("1,", skip()),
             tc("1, 2", skip()),
         ]),
-        task("Match and capture the character between \"a\" and \"b\"", Difficulty::Medium, vec![
+        task(63, "Match and capture the character between \"a\" and \"b\"", Difficulty::Medium, vec![
             tc("axb", cap(&["x"])),
             tc("a1b", cap(&["1"])),
             tc("ab", skip()),
@@ -685,7 +686,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("za1b", skip()),
             tc("azb", cap(&["z"])),
         ]),
-        task("Match and capture a number without its leading zeros", Difficulty::Medium, vec![
+        task(64, "Match and capture a number without its leading zeros", Difficulty::Medium, vec![
             tc("007", cap(&["7"])),
             tc("42", cap(&["42"])),
             tc("abc", skip()),
@@ -695,17 +696,17 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("0x1", skip()),
             tc("42.0", skip()),
         ]),
-        task("Match and capture a currency symbol", Difficulty::Medium, vec![
+        task(65, "Match and capture a currency symbol", Difficulty::Medium, vec![
             tc("$5", cap(&["$"])),
             tc("€10", cap(&["€"])),
             tc("5$", skip()),
-            tc("£5", skip()),
+            tc("£5", cap(&["£"])),
             tc("$0", cap(&["$"])),
             tc("€0", cap(&["€"])),
             tc("€10.5", skip()),
             tc("$5$", skip()),
         ]),
-        task("Match and capture a word inside double quotes", Difficulty::Medium, vec![
+        task(66, "Match and capture a word inside double quotes", Difficulty::Medium, vec![
             tc("\"hello\"", cap(&["hello"])),
             tc("say \"hi\" now", cap(&["hi"])),
             tc("unquoted", skip()),
@@ -715,7 +716,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("\"hello world\"", skip()),
             tc("'single'", skip()),
         ]),
-        task("Match and capture a four-digit PIN", Difficulty::Medium, vec![
+        task(67, "Match and capture a four-digit PIN", Difficulty::Medium, vec![
             tc("2024", cap(&["2024"])),
             tc("1999", cap(&["1999"])),
             tc("123", skip()),
@@ -725,7 +726,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("123a", skip()),
             tc("1234", cap(&["1234"])),
         ]),
-        task("Match and capture a six-digit hex color", Difficulty::Medium, vec![
+        task(68, "Match and capture a six-digit hex color", Difficulty::Medium, vec![
             tc("#ff0000", cap(&["ff0000"])),
             tc("#00FF00", cap(&["00FF00"])),
             tc("#ff00", skip()),
@@ -735,7 +736,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("#ff000g", skip()),
             tc("color #fff000", cap(&["fff000"])),
         ]),
-        task("Match and capture the first word", Difficulty::Medium, vec![
+        task(69, "Match and capture the first word", Difficulty::Medium, vec![
             tc("Hello world", cap(&["Hello"])),
             tc("Rust is fun", cap(&["Rust"])),
             tc("!hello", skip()),
@@ -746,7 +747,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("-x", skip()),
         ]),
         // ============================= HARD =============================
-        task("Match and capture the parts of a URL", Difficulty::Hard, vec![
+        task(70, "Match and capture the parts of a URL", Difficulty::Hard, vec![
             tc("https://example.com", cap(&["", "example", "com"])),
             tc("http://www.foo.org", cap(&["www.", "foo", "org"])),
             tc("example.com", skip()),
@@ -757,7 +758,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("httpx://x.com", skip()),
             tc("http://x.com", cap(&["", "x", "com"])),
         ]),
-        task("Match and capture exactly two words separated by a space", Difficulty::Hard, vec![
+        task(71, "Match and capture exactly two words separated by a space", Difficulty::Hard, vec![
             tc("hello world", cap(&["hello", "world"])),
             tc("go go", cap(&["go", "go"])),
             tc("helloworld", skip()),
@@ -767,7 +768,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a  b", skip()),
             tc("one_two", skip()),
         ]),
-        task("Match and capture the four octets of an IPv4 address", Difficulty::Hard, vec![
+        task(72, "Match and capture the four octets of an IPv4 address", Difficulty::Hard, vec![
             tc("192.168.0.1", cap(&["192", "168", "0", "1"])),
             tc("10.0.0.1", cap(&["10", "0", "0", "1"])),
             tc("1.2.3", skip()),
@@ -778,7 +779,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("1.2.3", skip()),
             tc("a.b.c.d", skip()),
         ]),
-        task("Match and capture a date with '-' or '/' separators", Difficulty::Hard, vec![
+        task(73, "Match and capture a date with '-' or '/' separators", Difficulty::Hard, vec![
             tc("2024-03-15", cap(&["2024", "03", "15"])),
             tc("2024/12/25", cap(&["2024", "12", "25"])),
             tc("2024.03.15", skip()),
@@ -788,7 +789,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("2024-03", skip()),
             tc("2024-3-15", skip()),
         ]),
-        task("Match and capture text inside non-nested parentheses", Difficulty::Hard, vec![
+        task(74, "Match and capture text inside non-nested parentheses", Difficulty::Hard, vec![
             tc("(a)", cap(&["a"])),
             tc("((b))", cap(&["b"])),
             tc("plain", skip()),
@@ -798,7 +799,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("(a)(b)", cap(&["a"])),
             tc("((a)(b))", cap(&["a"])),
         ]),
-        task("Match and capture a key with a plain or quoted value", Difficulty::Hard, vec![
+        task(75, "Match and capture a key with a plain or quoted value", Difficulty::Hard, vec![
             tc("a=\"hello\"", cap(&["a", "\"hello\""])),
             tc("b=42", cap(&["b", "42"])),
             tc("c=x=y", skip()),
@@ -809,7 +810,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("=v", skip()),
             tc("a=", skip()),
         ]),
-        task("Match and capture local and domain parts of an email", Difficulty::Hard, vec![
+        task(76, "Match and capture local and domain parts of an email", Difficulty::Hard, vec![
             tc("john.doe@example.com", cap(&["john.doe", "example.com"])),
             tc("a@b.co", cap(&["a", "b.co"])),
             tc("x@y@z", skip()),
@@ -820,7 +821,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a@b@c", skip()),
             tc("a b@c", skip()),
         ]),
-        task("Match and capture an HTML tag name and its content", Difficulty::Hard, vec![
+        task(77, "Match and capture an HTML tag name and its content", Difficulty::Hard, vec![
             tc("<b>bold</b>", cap(&["b", "bold"])),
             tc("<i>text</i>", cap(&["i", "text"])),
             tc("<b>unclosed", skip()),
@@ -830,7 +831,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("<a", skip()),
             tc("<>text</>", skip()),
         ]),
-        task("Match and capture a version with optional pre-release", Difficulty::Hard, vec![
+        task(78, "Match and capture a version with optional pre-release", Difficulty::Hard, vec![
             tc("1.2.3", cap(&["1", "2", "3", ""])),
             tc("1.2.3-beta", cap(&["1", "2", "3", "beta"])),
             tc("1.2", skip()),
@@ -840,7 +841,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("1.2.3.4", skip()),
             tc("1.2.3beta", skip()),
         ]),
-        task("Match and capture a function name and its arguments", Difficulty::Hard, vec![
+        task(79, "Match and capture a function name and its arguments", Difficulty::Hard, vec![
             tc("add(1,2)", cap(&["add", "1,2"])),
             tc("print(x)", cap(&["print", "x"])),
             tc("nope", skip()),
@@ -850,7 +851,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("f(", skip()),
             tc("()", skip()),
         ]),
-        task("Match and capture everything between \"start\" and \"end\"", Difficulty::Hard, vec![
+        task(80, "Match and capture everything between \"start\" and \"end\"", Difficulty::Hard, vec![
             tc("start middle end", cap(&["middle"])),
             tc("start a b end", cap(&["a b"])),
             tc("stop now", skip()),
@@ -860,7 +861,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("start end", skip()),
             tc("not start end", skip()),
         ]),
-        task("Match and capture a 3- or 6-digit hex color", Difficulty::Hard, vec![
+        task(81, "Match and capture a 3- or 6-digit hex color", Difficulty::Hard, vec![
             tc("#ff0000", cap(&["ff0000"])),
             tc("#f00", cap(&["f00"])),
             tc("#ff000", skip()),
@@ -871,7 +872,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("#", skip()),
             tc("#1234567", skip()),
         ]),
-        task("Match and capture a fully quoted string", Difficulty::Hard, vec![
+        task(82, "Match and capture a fully quoted string", Difficulty::Hard, vec![
             tc("\"hi\"", cap(&["hi"])),
             tc("\"\"", cap(&[""])),
             tc("hi", skip()),
@@ -881,7 +882,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("\"unclosed", skip()),
             tc("ab\"cd", skip()),
         ]),
-        task("Match and capture a two-level path", Difficulty::Hard, vec![
+        task(83, "Match and capture a two-level path", Difficulty::Hard, vec![
             tc("docs/readme", cap(&["docs", "readme"])),
             tc("src/lib", cap(&["src", "lib"])),
             tc("a/b/c", skip()),
@@ -891,7 +892,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("/root", skip()),
             tc("root/", skip()),
         ]),
-        task("Match and capture digits embedded between lowercase words", Difficulty::Hard, vec![
+        task(84, "Match and capture digits embedded between lowercase words", Difficulty::Hard, vec![
             tc("abc123def", cap(&["123"])),
             tc("a7b", cap(&["7"])),
             tc("abc", skip()),
@@ -901,7 +902,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("123", skip()),
             tc("abc1", skip()),
         ]),
-        task("Match and capture a 24-hour time with optional seconds", Difficulty::Hard, vec![
+        task(85, "Match and capture a 24-hour time with optional seconds", Difficulty::Hard, vec![
             tc("12:30", cap(&["12", "30", ""])),
             tc("23:59:59", cap(&["23", "59", "59"])),
             tc("24:00", skip()),
@@ -912,7 +913,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("12:60", skip()),
             tc("25:00", skip()),
         ]),
-        task("Match a lowercase slug with optional hyphens", Difficulty::Hard, vec![
+        task(86, "Match a lowercase slug with optional hyphens", Difficulty::Hard, vec![
             tc("my-page", match_all()),
             tc("hello-world-test", match_all()),
             tc("My-Page", skip()),
@@ -924,7 +925,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("abc-", skip()),
             tc("A-b", skip()),
         ]),
-        task("Match and capture a duration like \"1h30m\"", Difficulty::Hard, vec![
+        task(87, "Match and capture a duration like \"1h30m\"", Difficulty::Hard, vec![
             tc("1h30m", cap(&["1", "30"])),
             tc("2h5m", cap(&["2", "5"])),
             tc("1h", skip()),
@@ -935,7 +936,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("12hm", skip()),
             tc("1 h 30 m", skip()),
         ]),
-        task("Match and capture an integer or decimal number", Difficulty::Hard, vec![
+        task(88, "Match and capture an integer or decimal number", Difficulty::Hard, vec![
             tc("3.14", cap(&["3", ".14"])),
             tc("-0.5", cap(&["-0", ".5"])),
             tc("3", cap(&["3", ""])),
@@ -947,7 +948,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("3.14.15", skip()),
             tc("-.5", skip()),
         ]),
-        task("Match and capture a name with an email in angle brackets", Difficulty::Hard, vec![
+        task(89, "Match and capture a name with an email in angle brackets", Difficulty::Hard, vec![
             tc("Alice <alice@x.com>", cap(&["Alice", "alice@x.com"])),
             tc("Bob <bob@y.org>", cap(&["Bob", "bob@y.org"])),
             tc("Alice", skip()),
@@ -957,7 +958,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("no", skip()),
             tc("name <a> extra", skip()),
         ]),
-        task("Match and capture the components of an rgb() color", Difficulty::Hard, vec![
+        task(90, "Match and capture the components of an rgb() color", Difficulty::Hard, vec![
             tc("rgb(255, 0, 0)", cap(&["255", "0", "0"])),
             tc("rgb(12, 34, 56)", cap(&["12", "34", "56"])),
             tc("rgb(255,0,0)", skip()),
@@ -968,7 +969,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("rgb(1, 2)", skip()),
             tc("RGB(1, 2, 3)", skip()),
         ]),
-        task("Match and capture a US phone number", Difficulty::Hard, vec![
+        task(91, "Match and capture a US phone number", Difficulty::Hard, vec![
             tc("(555) 123-4567", cap(&["555", "123", "4567"])),
             tc("(212) 867-5309", cap(&["212", "867", "5309"])),
             tc("555 123 4567", skip()),
@@ -979,7 +980,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("(1234) 567-8901", skip()),
             tc("(123)456-7890", skip()),
         ]),
-        task("Match and capture a month and day", Difficulty::Hard, vec![
+        task(92, "Match and capture a month and day", Difficulty::Hard, vec![
             tc("January 15", cap(&["January", "15"])),
             tc("February 8", cap(&["February", "8"])),
             tc("March 1", cap(&["March", "1"])),
@@ -993,7 +994,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("March 32", skip()),
             tc("March 0", skip()),
         ]),
-        task("Match and capture protocol, host, and path of a URL", Difficulty::Hard, vec![
+        task(93, "Match and capture protocol, host, and path of a URL", Difficulty::Hard, vec![
             tc("https://x.com/foo", cap(&["https", "x.com", "/foo"])),
             tc("ftp://files.nov/path", cap(&["ftp", "files.nov", "/path"])),
             tc("x.com", skip()),
@@ -1004,7 +1005,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a://", skip()),
             tc("ftp:///path", skip()),
         ]),
-        task("Match and capture an IP address and port", Difficulty::Hard, vec![
+        task(94, "Match and capture an IP address and port", Difficulty::Hard, vec![
             tc("192.168.0.1:8080", cap(&["192.168.0.1", "8080"])),
             tc("10.0.0.1:443", cap(&["10.0.0.1", "443"])),
             tc("192.168.0.1", skip()),
@@ -1014,7 +1015,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("1.2.3.4:", skip()),
             tc("1.2.3.4:80x", skip()),
         ]),
-        task("Match and capture the first word of a title-cased phrase", Difficulty::Hard, vec![
+        task(95, "Match and capture the first word of a title-cased phrase", Difficulty::Hard, vec![
             tc("Hello World", cap(&["Hello"])),
             tc("Hello", cap(&["Hello"])),
             tc("hello world", skip()),
@@ -1024,7 +1025,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("foo", skip()),
             tc("Foo bar", skip()),
         ]),
-        task("Match and capture a key and a multi-word value after a colon", Difficulty::Hard, vec![
+        task(96, "Match and capture a key and a multi-word value after a colon", Difficulty::Hard, vec![
             tc("name: John Doe", cap(&["name", "John Doe"])),
             tc("city: New York", cap(&["city", "New York"])),
             tc("name:", skip()),
@@ -1035,7 +1036,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("a:b", skip()),
             tc("a: ", skip()),
         ]),
-        task("Match and capture a quoted display name and an email", Difficulty::Hard, vec![
+        task(97, "Match and capture a quoted display name and an email", Difficulty::Hard, vec![
             tc("\"Alice\" <alice@x.com>", cap(&["Alice", "alice@x.com"])),
             tc("\"B\" <b@y.org>", cap(&["B", "b@y.org"])),
             tc("Alice <alice@x.com>", skip()),
@@ -1045,7 +1046,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("\"a\" <a>", skip()),
             tc("\"a\" <a@b> extra", skip()),
         ]),
-        task("Match and capture a file size with an optional unit", Difficulty::Hard, vec![
+        task(98, "Match and capture a file size with an optional unit", Difficulty::Hard, vec![
             tc("10 KB", cap(&["10", "KB"])),
             tc("5MB", cap(&["5", "MB"])),
             tc("100", cap(&["100", ""])),
@@ -1057,7 +1058,7 @@ pub fn get_prebuilt_tasks() -> Vec<Task> {
             tc("10 KB ", skip()),
             tc("10K", skip()),
         ]),
-        task("Match and capture the six bytes of a MAC address", Difficulty::Hard, vec![
+        task(99, "Match and capture the six bytes of a MAC address", Difficulty::Hard, vec![
             tc("00:1b:44:11:3a:b7", cap(&["00", "1b", "44", "11", "3a", "b7"])),
             tc("DE:AD:BE:EF:00:01", cap(&["DE", "AD", "BE", "EF", "00", "01"])),
             tc("00:1b:44:11:3a", skip()),
