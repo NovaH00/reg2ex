@@ -22,7 +22,7 @@ use clap::Parser;
 #[derive(Parser, Debug)]
 #[command(name = "reg2ex", version)]
 struct Args {
-    /// The task ID
+    /// Shuffle the task order
     #[arg(short, long)]
     shuffle: bool,
 }
